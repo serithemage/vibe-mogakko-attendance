@@ -1,8 +1,6 @@
 # 바이브 모각코 출석 체크 앱 (Vibe Mogakko Attendance)
 
-주 3회(화·목·토 20:00~22:00) 온라인으로 모여 각자 프로젝트를 진행하는 개발자 모임 **바이브 모각코**의 참여를 독려하기 위한 출석 체크 웹앱입니다.
-
-> **Frontend-Driven Development** 방식으로 1단계(Svelte 5 인터랙티브 목업)를 먼저 완성했으며, 2단계에서 Cloudflare Workers + D1 + Durable Objects + Effect-TS 백엔드를 연결할 예정입니다.
+주 3회(화·목·토 20:00~22:00) 온라인으로 모여 각자 프로젝트를 진행하는 개발자 모임 <strong>바이브 모각코</strong>의 참여를 독려하기 위한 풀스택 출석 체크 웹앱입니다.
 
 ## 주요 문서
 
@@ -15,19 +13,51 @@
 
 ## 기술 스택
 
-- **프론트엔드 (1단계 완료)**: Svelte 5 (Runes), Vite, TypeScript, Tailwind CSS v4, Lucide Icons
-- **백엔드 · 인프라 (2단계 예정)**: Hono RPC, Effect-TS, Zod, Drizzle ORM, Cloudflare Workers + D1 (SQLite) + Durable Objects (WebSocket Hibernation)
+- <strong>프론트엔드</strong>: Svelte 5 (Runes), Vite 7, TypeScript, Tailwind CSS v4, Lucide Icons
+- <strong>백엔드 · 도메인</strong>: Hono (Hono RPC), Effect-TS (<code>Context.Service</code> + <code>Data.TaggedError</code>), Zod
+- <strong>데이터베이스 · 실시간</strong>: Cloudflare D1 (SQLite) + Drizzle ORM, Cloudflare Durable Objects (<code>SessionRoom</code> WebSocket Hibernation)
+- <strong>인증</strong>: GitHub OAuth 2.0 + HttpOnly JWT 쿠키 + 초대 링크(<code>?code=...</code>)
+- <strong>운영자 기본 설정</strong>: <code>serithemage</code> (<code>serithemage@gmail.com</code>)
 
 ## 로컬 실행 방법
 
 ```bash
+# 1. 의존성 설치
 pnpm install
+
+# 2. 로컬 D1 SQLite 마이그레이션 적용
+pnpm db:migrate:local
+
+# 3. 풀스택 개발 서버 실행 (Vite + Cloudflare Workers + 로컬 D1 + DO)
 pnpm dev
 ```
 
-브라우저에서 출력되는 로컬 주소(기본 `http://localhost:5173`)로 접속하면 아래 기능을 모두 클릭해 체험할 수 있습니다.
-- **오늘의 모각코**: 체크인(오늘 할 일 등록), 선택 회고 작성, 이모지 리액션(🔥👏🎉🚀💡), 상단 **실시간 시뮬** 버튼으로 Durable Object WebSocket 이벤트 체험
-- **리더보드**: 주간 / 월간 / 전체 누적 순위 및 출석률
-- **내 잔디 (프로필)**: 16주 GitHub 스타일 출석 히트맵, 연속 스트릭, 9종 마일스톤 배지, 과거 작업 아카이브
-- **운영자 콘솔**: 초대 코드 재발급/가입 토글, 휴강 처리 및 임시 보강 세션 추가, 출석 수동 보정
-- **로그인 화면**: 우측 상단 로그아웃 버튼 클릭 후 초대 코드(`VIBE2026`) 신규 가입 또는 기존 멤버 빠른 체험 가능
+- <code>.dev.vars</code>에 GitHub OAuth 키를 넣지 않은 상태에서는 <strong>로컬 개발 로그인</strong>(운영자 <code>serithemage@gmail.com</code> 원클릭 로그인 및 초대 코드 <code>VIBE2026</code> 멤버 가입 테스트)으로 바로 모든 기능을 체험할 수 있습니다.
+- 단위 테스트 및 타입 체크:
+  ```bash
+  pnpm check && pnpm test && pnpm build
+  ```
+
+## 프로덕션 배포 가이드 (Cloudflare Workers Free)
+
+1. <strong>D1 데이터베이스 생성</strong>
+   ```bash
+   pnpm exec wrangler d1 create vibe-mogakko-db
+   ```
+   출력된 <code>database_id</code>를 <code>wrangler.toml</code>에 반영합니다.
+
+2. <strong>GitHub OAuth App 등록</strong>
+   - GitHub Settings → Developer settings → OAuth Apps → New OAuth App
+   - Authorization callback URL: <code>https://&lt;배포-도메인&gt;/api/auth/github/callback</code>
+
+3. <strong>Cloudflare Workers Secrets 등록</strong>
+   ```bash
+   pnpm exec wrangler secret put GITHUB_CLIENT_ID
+   pnpm exec wrangler secret put GITHUB_CLIENT_SECRET
+   pnpm exec wrangler secret put JWT_SECRET
+   pnpm exec wrangler secret put APP_URL
+   ```
+
+4. <strong>GitHub Actions 자동 배포 활성화</strong>
+   - GitHub Repository Settings → Secrets: <code>CLOUDFLARE_API_TOKEN</code>, <code>CLOUDFLARE_ACCOUNT_ID</code> 등록
+   - GitHub Repository Settings → Variables: <code>ENABLE_CLOUDFLARE_DEPLOY=true</code> 설정
