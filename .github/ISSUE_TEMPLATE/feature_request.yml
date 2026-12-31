@@ -1,0 +1,40 @@
+name: 기능 제안 (Feature Request)
+description: 바이브 모각코 출석 체크 앱에 추가하거나 개선하고 싶은 아이디어를 제안합니다.
+title: "[Feat] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 배경 / 해결하고 싶은 문제
+      description: 이 기능이 왜 필요한지, 어떤 불편함이나 동기부여 요소를 개선하고 싶은지 적어 주세요.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: 제안하는 해결 방법
+      description: 원하는 화면 구성이나 동작 방식을 자유롭게 설명해 주세요.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 관련 영역
+      options:
+        - 오늘의 모각코 (체크인 · 회고 · 실시간 피드)
+        - 출석 잔디 히트맵 · 스트릭 · 배지
+        - 리더보드
+        - 운영자 콘솔
+        - 인프라 · 인증 · CI/CD
+        - 문서 · 교육 자료
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 참고 자료 / 추가 의견 (선택)
+      description: 참고할 만한 서비스나 와이어프레임, 배지 조건 아이디어 등이 있다면 적어 주세요.

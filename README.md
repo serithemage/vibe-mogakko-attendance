@@ -62,3 +62,8 @@ pnpm dev
 4. <strong>GitHub Actions 자동 배포 활성화</strong>
    - GitHub Repository Settings → Secrets: <code>CLOUDFLARE_API_TOKEN</code> (최소 권한 Scoped Token), <code>CLOUDFLARE_ACCOUNT_ID</code> 등록
    - GitHub Repository Settings → Variables: <code>ENABLE_CLOUDFLARE_DEPLOY=true</code>, <code>PROD_APP_URL=https://&lt;배포-도메인&gt;</code> (배포 후 스모크 테스트용) 설정
+
+## 기여 및 라이선스
+
+- 기여 방법은 [CONTRIBUTING.md](CONTRIBUTING.md)를 참고해 주세요.
+- 본 프로젝트는 [MIT License](LICENSE)를 따릅니다.

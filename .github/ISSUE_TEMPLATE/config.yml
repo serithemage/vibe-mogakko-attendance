@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 프로젝트 PRD 및 아키텍처 문서
+    url: https://github.com/serithemage/vibe-mogakko-attendance/blob/main/PRD.md
+    about: 기능 요구사항과 설계 문서를 먼저 확인해 보세요.
