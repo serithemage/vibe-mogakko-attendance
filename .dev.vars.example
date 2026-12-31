@@ -1,0 +1,15 @@
+# 로컬 개발용 환경변수 (.dev.vars 로 복사 후 값을 채워주세요)
+# GitHub OAuth App (https://github.com/settings/developers)
+# Callback URL: http://localhost:5173/api/auth/github/callback
+GITHUB_CLIENT_ID=""
+GITHUB_CLIENT_SECRET=""
+
+# 32자 이상 랜덤 문자열 (JWT 서명 키)
+JWT_SECRET="dev-local-jwt-secret-change-me-in-production-32chars"
+
+# 운영자 지정 (쉼표로 여러 명 가능)
+ADMIN_GITHUB_USERNAMES="serithemage"
+ADMIN_EMAILS="serithemage@gmail.com"
+
+# 앱 기준 URL (운영 환경에서는 배포 도메인으로 설정)
+APP_URL="http://localhost:5173"
