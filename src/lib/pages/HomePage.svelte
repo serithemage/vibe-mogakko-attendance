@@ -6,11 +6,10 @@
     ExternalLink,
     Clock,
     Users,
-    Zap,
     Edit3,
   } from 'lucide-svelte';
   import { REACTION_EMOJIS } from '../../shared/types';
-  import { appStore, TODAY_DATE } from '../store/appState.svelte';
+  import { appStore } from '../store/appState.svelte';
 
   const user = $derived(appStore.currentUser!);
   const todaySession = $derived(appStore.todaySession);
@@ -100,7 +99,7 @@
           </span>
         </div>
         <h1 class="text-xl font-bold tracking-tight text-zinc-900 sm:text-2xl dark:text-white">
-          {TODAY_DATE} (목) 정기 모각코
+          {appStore.todayDate} {todaySession?.status === 'cancelled' ? '휴강 안내' : todaySession ? '바이브 모각코' : '오늘은 비모임일'}
         </h1>
         <p class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-600 dark:text-zinc-400">
           <span class="inline-flex items-center gap-1">
@@ -292,13 +291,6 @@
           <h2 class="text-base font-bold text-zinc-900 dark:text-zinc-100">
             실시간 작업 피드 <span class="text-emerald-500">({todayFeed.length})</span>
           </h2>
-          <button
-            type="button"
-            onclick={() => appStore.simulateLiveEvent()}
-            class="inline-flex items-center gap-1 rounded-lg border border-zinc-200 px-2.5 py-1 text-xs font-medium text-zinc-600 transition hover:border-emerald-500/40 hover:text-emerald-600 sm:hidden dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-emerald-400"
-          >
-            <Zap class="h-3.5 w-3.5" /> 실시간 시뮬
-          </button>
         </div>
 
         {#each todayFeed as item (item.attendance.id)}

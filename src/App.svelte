@@ -14,7 +14,11 @@
   <Navbar />
 
   <main class="pb-16">
-    {#if !appStore.currentUser || route.page === 'login'}
+    {#if appStore.loading}
+      <div class="flex min-h-[60vh] items-center justify-center text-sm text-zinc-500">
+        바이브 모각코 불러오는 중...
+      </div>
+    {:else if !appStore.currentUser || route.page === 'login'}
       <LoginPage />
     {:else if route.page === 'home'}
       <HomePage />

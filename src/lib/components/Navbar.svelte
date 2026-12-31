@@ -7,7 +7,6 @@
     Sun,
     Moon,
     LogOut,
-    Zap,
   } from 'lucide-svelte';
   import { appStore } from '../store/appState.svelte';
 
@@ -35,9 +34,14 @@
           <div class="flex items-center gap-1.5 text-sm font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
             바이브 모각코
             <span
-              class="rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400"
+              class="inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold {appStore.wsConnected
+                ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                : 'bg-zinc-200 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400'}"
             >
-              MOCK
+              <span
+                class="h-1.5 w-1.5 rounded-full {appStore.wsConnected ? 'bg-emerald-500' : 'bg-zinc-400'}"
+              ></span>
+              {appStore.wsConnected ? 'LIVE' : 'SYNC'}
             </span>
           </div>
           <div class="text-[11px] text-zinc-500 dark:text-zinc-400">화·목·토 20:00–22:00</div>
@@ -96,16 +100,6 @@
 
       <!-- Right Controls -->
       <div class="flex items-center gap-2">
-        <button
-          type="button"
-          onclick={() => appStore.simulateLiveEvent()}
-          title="Durable Object 실시간 WebSocket 이벤트 시뮬레이션"
-          class="hidden items-center gap-1 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-medium text-emerald-700 transition hover:bg-emerald-500/20 sm:flex dark:text-emerald-300"
-        >
-          <Zap class="h-3.5 w-3.5" />
-          실시간 시뮬
-        </button>
-
         <button
           type="button"
           onclick={() => appStore.toggleTheme()}

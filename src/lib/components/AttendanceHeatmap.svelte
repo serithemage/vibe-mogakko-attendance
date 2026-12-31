@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { appStore, TODAY_DATE } from '../store/appState.svelte';
+  import { appStore } from '../store/appState.svelte';
 
   let { userId }: { userId: string } = $props();
 
@@ -13,7 +13,8 @@
 
   // 최근 16주(112일) 캘린더 그리드 생성 (일~토)
   const weeks = $derived.by(() => {
-    const endDate = new Date(`${TODAY_DATE}T00:00:00+09:00`);
+    const todayDate = appStore.todayDate;
+    const endDate = new Date(`${todayDate}T00:00:00+09:00`);
     const endDow = endDate.getDay();
     const gridEnd = new Date(endDate);
     gridEnd.setDate(gridEnd.getDate() + (6 - endDow));
@@ -41,7 +42,7 @@
       let status: CellStatus = 'non_session';
       let label = `${dateStr} · 비모임일`;
 
-      if (session && dateStr <= TODAY_DATE) {
+      if (session && dateStr <= todayDate) {
         if (session.status === 'cancelled') {
           status = 'cancelled';
           label = `${dateStr} · 휴강 (${session.note ?? '스트릭 유지'})`;
@@ -55,7 +56,7 @@
             label = `${dateStr} · 출석 완료 (체크인)`;
           } else {
             status = 'missed';
-            label = dateStr === TODAY_DATE ? `${dateStr} · 오늘 세션 진행 중` : `${dateStr} · 미참여`;
+            label = dateStr === todayDate ? `${dateStr} · 오늘 세션 진행 중` : `${dateStr} · 미참여`;
           }
         }
       }

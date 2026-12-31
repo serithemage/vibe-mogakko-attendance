@@ -1,19 +1,25 @@
 <script lang="ts">
-  import { ShieldCheck, KeyRound, RefreshCw, Copy, CalendarPlus, Trash2, UserPlus } from 'lucide-svelte';
-  import { appStore, TODAY_DATE } from '../store/appState.svelte';
+  import { ShieldCheck, KeyRound, RefreshCw, Copy, Link2, CalendarPlus, Trash2, UserPlus } from 'lucide-svelte';
+  import { appStore } from '../store/appState.svelte';
 
-  let extraDate = $state('2027-01-04');
-  let extraNote = $state('신년 특별 모각코');
+  let extraDate = $state(appStore.todayDate);
+  let extraNote = $state('임시 보강 모각코');
   let extraError = $state<string | null>(null);
 
-  let manualSessionId = $state(`s-${TODAY_DATE}`);
-  let manualUserId = $state(appStore.users[5]?.id ?? 'u-6');
+  let manualSessionId = $state(`s-${appStore.todayDate}`);
+  let manualUserId = $state('');
   let manualGoal = $state('');
+
+  $effect(() => {
+    if (!manualUserId && appStore.users[0]) {
+      manualUserId = appStore.users[0].id;
+    }
+  });
 
   const recentSessions = $derived(
     [...appStore.sessions]
-      .filter((s) => s.sessionDate >= '2026-12-15')
       .sort((a, b) => b.sessionDate.localeCompare(a.sessionDate))
+      .slice(0, 20)
   );
 
   const selectedSessionAttendances = $derived(
@@ -34,14 +40,25 @@
     }
   }
 
-  function handleAddExtraSession(e: SubmitEvent) {
-    e.preventDefault();
-    extraError = appStore.addExtraSession(extraDate, extraNote);
+  async function copyInviteLink() {
+    const link = `${window.location.origin}/?code=${encodeURIComponent(appStore.settings.inviteCode)}`;
+    try {
+      await navigator.clipboard.writeText(link);
+      appStore.showToast('초대 링크를 복사했습니다! 모임 채널에 공유해 주세요.');
+    } catch {
+      appStore.showToast(`초대 링크: ${link}`);
+    }
   }
 
-  function handleManualAdd(e: SubmitEvent) {
+  async function handleAddExtraSession(e: SubmitEvent) {
     e.preventDefault();
-    appStore.adminAddAttendance(manualSessionId, manualUserId, manualGoal);
+    extraError = await appStore.addExtraSession(extraDate, extraNote);
+  }
+
+  async function handleManualAdd(e: SubmitEvent) {
+    e.preventDefault();
+    if (!manualUserId) return;
+    await appStore.adminAddAttendance(manualSessionId, manualUserId, manualGoal);
     manualGoal = '';
   }
 </script>
@@ -53,7 +70,7 @@
       운영자 콘솔
     </h1>
     <p class="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-      환경변수 <code>ADMIN_GITHUB_IDS</code>로 지정된 운영자 전용 관리 화면입니다.
+      운영자 계정 (<code>serithemage@gmail.com</code>) 전용 관리 화면입니다.
     </p>
   </div>
 
@@ -80,10 +97,17 @@
         </code>
         <button
           type="button"
+          onclick={copyInviteLink}
+          class="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-500 dark:bg-emerald-500 dark:text-zinc-950"
+        >
+          <Link2 class="h-3.5 w-3.5" /> 초대 링크 복사
+        </button>
+        <button
+          type="button"
           onclick={copyInviteCode}
           class="inline-flex items-center gap-1 rounded-xl border border-zinc-200 px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800"
         >
-          <Copy class="h-3.5 w-3.5" /> 복사
+          <Copy class="h-3.5 w-3.5" /> 코드 복사
         </button>
         <button
           type="button"
