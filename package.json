@@ -9,10 +9,13 @@
     "build": "vite build",
     "preview": "pnpm build && wrangler dev --port 8787",
     "check": "svelte-check --tsconfig ./tsconfig.json",
+    "harness": "node scripts/harness-check.mjs",
+    "verify": "pnpm harness && pnpm check && pnpm test && pnpm build && wrangler deploy --dry-run",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "db:generate": "drizzle-kit generate",
     "db:migrate:local": "CI=true wrangler d1 migrations apply vibe-mogakko-db --local",
+    "db:reset:local": "rm -rf .wrangler/state/v3/d1 && pnpm db:migrate:local",
     "db:migrate:remote": "CI=true wrangler d1 migrations apply vibe-mogakko-db --remote",
     "deploy": "pnpm build && wrangler deploy"
   },
