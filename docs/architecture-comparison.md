@@ -153,7 +153,7 @@ sequenceDiagram
 
 ## 최종 선택 가이드
 
-- **구성 1 (D1 + Durable Object)**을 추천하는 경우 **(장기 운영 추천)**:
+- <strong>구성 1 (D1 + Durable Object)</strong>을 추천하는 경우 **(장기 운영 추천)**:
   - 나중에 운영자가 데이터를 직접 확인·백업하거나, 기능을 조금씩 확장할 때 **디버깅과 유지보수가 가장 편한 정석 구조**를 원할 때
-- **구성 2 (SQLite Durable Object 단일)**을 추천하는 경우:
+- <strong>구성 2 (SQLite Durable Object 단일)</strong>을 추천하는 경우:
   - D1 같은 별도 DB 리소스 자체를 두고 싶지 않고, **최소한의 구성 요소로 가장 현대적인 Cloudflare 네이티브(Stateful Edge) 구조**를 경험해보고 싶을 때

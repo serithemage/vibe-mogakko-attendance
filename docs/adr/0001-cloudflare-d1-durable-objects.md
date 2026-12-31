@@ -25,7 +25,7 @@
 
 ## 2. 결정 (Decision)
 
-**Cloudflare Workers 단일 프로젝트**에 **D1 (SQLite)**과 **Durable Objects (`SessionRoom`)**를 결합한 하이브리드 아키텍처를 채택합니다.
+**Cloudflare Workers 단일 프로젝트**에 <strong>D1 (SQLite)</strong>과 <strong>Durable Objects (<code>SessionRoom</code>)</strong>를 결합한 하이브리드 아키텍처를 채택합니다.
 
 - **프론트엔드**: Svelte 5 (Runes) + Vite + Tailwind CSS → Cloudflare Workers Static Assets로 함께 서빙
 - **백엔드 API**: Hono RPC + Effect-TS + Zod (TypeScript)
@@ -34,8 +34,8 @@
 - **배포**: GitHub 연동 Cloudflare Workers 자동 배포
 
 ### 역할 분리 원칙
-1. 모든 상태 변경(체크인, 회고, 리액션, 세션 관리)은 **D1을 단일 진실 공급원(Source of Truth)**으로 저장합니다.
-2. 저장이 완료되면 해당 세션의 **Durable Object (`SessionRoom`)**에 변경 이벤트를 전달해 연결된 WebSocket 클라이언트에 실시간 브로드캐스트합니다.
+1. 모든 상태 변경(체크인, 회고, 리액션, 세션 관리)은 <strong>D1을 단일 진실 공급원(Source of Truth)</strong>으로 저장합니다.
+2. 저장이 완료되면 해당 세션의 <strong>Durable Object (<code>SessionRoom</code>)</strong>에 변경 이벤트를 전달해 연결된 WebSocket 클라이언트에 실시간 브로드캐스트합니다.
 
 ---
 
@@ -44,7 +44,7 @@
 ### 대안 A: Next.js + Supabase + Vercel
 - **장점**: Auth·DB·Realtime을 한 번에 제공, 초기 구축 속도 빠름.
 - **기각 사유**:
-  - Supabase 무료 티어는 **7일간 비활성 시 프로젝트가 자동 일시정지(Pause)**되어, 휴회 기간 발생 시 수동 복구가 필요함(유지보수 최소화 원칙 위배).
+  - Supabase 무료 티어는 <strong>7일간 비활성 시 프로젝트가 자동 일시정지(Pause)</strong>되어, 휴회 기간 발생 시 수동 복구가 필요함(유지보수 최소화 원칙 위배).
   - Vercel과 Supabase 2개 플랫폼을 별도로 관리해야 함.
 
 ### 대안 B: Next.js + Auth.js + Prisma + Neon (PostgreSQL) + Vercel
