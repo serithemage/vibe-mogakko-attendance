@@ -33,9 +33,10 @@ pnpm dev
 ```
 
 - <code>.dev.vars</code>에 GitHub OAuth 키를 넣지 않은 상태에서는 <strong>로컬 개발 로그인</strong>(운영자 <code>serithemage@gmail.com</code> 원클릭 로그인 및 초대 코드 <code>VIBE2026</code> 멤버 가입 테스트)으로 바로 모든 기능을 체험할 수 있습니다.
-- 단위 테스트 및 타입 체크:
+- 단위 테스트, 타입 체크, 풀스택 E2E 테스트:
   ```bash
   pnpm check && pnpm test && pnpm build
+  pnpm test:e2e
   ```
 
 ## 프로덕션 배포 가이드 (Cloudflare Workers Free)
@@ -59,5 +60,5 @@ pnpm dev
    ```
 
 4. <strong>GitHub Actions 자동 배포 활성화</strong>
-   - GitHub Repository Settings → Secrets: <code>CLOUDFLARE_API_TOKEN</code>, <code>CLOUDFLARE_ACCOUNT_ID</code> 등록
-   - GitHub Repository Settings → Variables: <code>ENABLE_CLOUDFLARE_DEPLOY=true</code> 설정
+   - GitHub Repository Settings → Secrets: <code>CLOUDFLARE_API_TOKEN</code> (최소 권한 Scoped Token), <code>CLOUDFLARE_ACCOUNT_ID</code> 등록
+   - GitHub Repository Settings → Variables: <code>ENABLE_CLOUDFLARE_DEPLOY=true</code>, <code>PROD_APP_URL=https://&lt;배포-도메인&gt;</code> (배포 후 스모크 테스트용) 설정

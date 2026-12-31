@@ -10,6 +10,7 @@
     "preview": "pnpm build && wrangler dev --port 8787",
     "check": "svelte-check --tsconfig ./tsconfig.json",
     "test": "vitest run",
+    "test:e2e": "playwright test",
     "db:generate": "drizzle-kit generate",
     "db:migrate:local": "CI=true wrangler d1 migrations apply vibe-mogakko-db --local",
     "db:migrate:remote": "CI=true wrangler d1 migrations apply vibe-mogakko-db --remote",
@@ -32,6 +33,7 @@
   "devDependencies": {
     "@cloudflare/vite-plugin": "^2.2.3",
     "@cloudflare/workers-types": "^5.20261229.1",
+    "@playwright/test": "^1.66.1",
     "@sveltejs/vite-plugin-svelte": "^6.0.0",
     "@tailwindcss/vite": "^4.1.0",
     "drizzle-kit": "^0.31.11",
